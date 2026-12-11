@@ -7,7 +7,7 @@ body { margin: 0; }
 /* Layout: short header and category filter, then a single readable column of flat cards ordered by top pay */
 /* Palette from coach.mavi.party: a four-step warm ramp where touching surfaces are one step apart,
    plus a mauve accent never used as a fill. Category fills are a deliberate exception, chosen to stand apart
-   from the ramp. Labels and the highlight are white; the labels add a black border and hard shadow. */
+   from the ramp. Labels and the highlight are white; the labels are numbered squares with a black outline. */
 :root {
   --step-1: #d45f2a;
   --step-2: #eda551;
