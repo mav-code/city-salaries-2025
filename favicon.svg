@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#b45f06"/>
+  <rect width="100" height="100" fill="#d45f2a"/>
   <!-- The clean monogram. assets/card.html reuses this file directly on its
        url line, and assets/stamp.svg carries the same letter geometry, so a
        change here must be mirrored there. -->
