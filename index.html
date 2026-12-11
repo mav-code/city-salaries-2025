@@ -49,10 +49,10 @@ function card(r) {
     : esc(r.note);
   return `<article class="card ${r.cat}" data-cat="${r.cat}" aria-labelledby="p${r.n}">
     <div class="num">${r.n}</div>
-    <h2 class="path" id="p${r.n}" data-ref="start"><span class="hint">How to start</span><span class="t">${esc(r.path)}</span></h2>
-    <div class="title-line" data-ref="title"><span class="hint">Best-paid city job from there</span><span class="t"><span class="title">${esc(r.title)}</span><span class="rest">, ${esc(r.agency)}${others}</span></span></div>
-    <div class="pay" data-ref="pay"><span class="hint">Top 2025 pay</span><strong class="t">${esc(r.total)}</strong><span class="t">base ${esc(r.base)}</span></div>
-    <div class="sources" data-ref="sources"><span class="hint">Where I looked it up</span><span class="t">${src}</span></div>
+    <h2 class="path" id="p${r.n}" data-ref="start"><span class="hint"><span aria-hidden="true">1</span><span class="sr-only">How to start: </span></span><span class="t">${esc(r.path)}</span></h2>
+    <div class="title-line" data-ref="title"><span class="hint"><span aria-hidden="true">2</span><span class="sr-only">Best-paid city job from there: </span></span><span class="t"><span class="title">${esc(r.title)}</span><span class="rest">, ${esc(r.agency)}${others}</span></span></div>
+    <div class="pay" data-ref="pay"><span class="hint"><span aria-hidden="true">3</span><span class="sr-only">Top 2025 pay: </span></span><strong class="t">${esc(r.total)}</strong><span class="t">base ${esc(r.base)}</span></div>
+    <div class="sources" data-ref="sources"><span class="hint"><span aria-hidden="true">4</span><span class="sr-only">Where I looked it up: </span></span><span class="t">${src}</span></div>
   </article>`;
 }
 grid.innerHTML = DATA.map(card).join('');
@@ -104,15 +104,19 @@ function setHl(ref, on, src) {
   if (on) {
     els.forEach(el => el.matches('.ref') ? measure(el) : el.querySelectorAll('.t').forEach(measure));
     if (src) src.classList.add('now');
-    els.forEach(el => el.classList.add('hl'));
+    els.forEach(el => { el.classList.add('hl'); el.closest('.unit')?.classList.add('hl'); });
   } else {
-    els.forEach(el => el.classList.remove('hl'));
+    els.forEach(el => { el.classList.remove('hl'); el.closest('.unit')?.classList.remove('hl'); });
     void document.body.offsetWidth; // apply the removal before transitions come back on
     els.forEach(el => el.classList.remove('now'));
   }
 }
+// the intro's number square counts as part of its phrase
 function refEl(t) {
-  return (t && t.closest && t.closest('.ref, .card.annotated [data-ref]')) || null;
+  if (!t || !t.closest) return null;
+  const u = t.closest('.unit');
+  if (u) return u.querySelector('.ref');
+  return t.closest('.card.annotated [data-ref]') || null;
 }
 function refOf(t) {
   const el = refEl(t);
