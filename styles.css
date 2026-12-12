@@ -115,6 +115,10 @@ h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; text
 /* in the intro the phrase's underline runs into its square, which is open at the bottom */
 .unit { border-bottom: 1px solid var(--rule); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .key { border-bottom: 0; vertical-align: text-bottom; margin: 0 0 0 4px; cursor: help; }
+/* line breaks: the square stays with its phrase's last word, and a comma or period after it stays on that line */
+.tail, .nw { white-space: nowrap; }
+.nw .ref { white-space: normal; }
+.nw .ref .tail { white-space: nowrap; }
 /* two-way highlight between the intro and the labelled card */
 .ref { color: var(--ink); cursor: help; }
 /* --p (0 to 1) is how far the sweep has run along the highlighted text, all lines laid end to end.

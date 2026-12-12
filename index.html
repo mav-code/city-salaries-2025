@@ -56,10 +56,10 @@ function card(r) {
   </article>`;
 }
 grid.innerHTML = DATA.map(card).join('');
-// wrap each run of text in a .g so its colour can follow the sweep
+// wrap each run of text in a .g so its colour can follow the sweep (not the intro's number squares)
 document.querySelectorAll('.ref, .card [data-ref] .t').forEach(root => {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
-  while (w.nextNode()) if (w.currentNode.data.trim()) nodes.push(w.currentNode);
+  while (w.nextNode()) if (w.currentNode.data.trim() && !w.currentNode.parentElement.closest('.key')) nodes.push(w.currentNode);
   nodes.forEach(n => { const g = document.createElement('span'); g.className = 'g'; n.replaceWith(g); g.append(n); });
 });
 const buttons = [...document.querySelectorAll('.filters button')];
@@ -104,19 +104,15 @@ function setHl(ref, on, src) {
   if (on) {
     els.forEach(el => el.matches('.ref') ? measure(el) : el.querySelectorAll('.t').forEach(measure));
     if (src) src.classList.add('now');
-    els.forEach(el => { el.classList.add('hl'); el.closest('.unit')?.classList.add('hl'); });
+    els.forEach(el => el.classList.add('hl'));
   } else {
-    els.forEach(el => { el.classList.remove('hl'); el.closest('.unit')?.classList.remove('hl'); });
+    els.forEach(el => el.classList.remove('hl'));
     void document.body.offsetWidth; // apply the removal before transitions come back on
     els.forEach(el => el.classList.remove('now'));
   }
 }
-// the intro's number square counts as part of its phrase
 function refEl(t) {
-  if (!t || !t.closest) return null;
-  const u = t.closest('.unit');
-  if (u) return u.querySelector('.ref');
-  return t.closest('.card.annotated [data-ref]') || null;
+  return (t && t.closest && t.closest('.ref, .card.annotated [data-ref]')) || null;
 }
 function refOf(t) {
   const el = refEl(t);
